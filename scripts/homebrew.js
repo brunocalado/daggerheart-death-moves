@@ -176,9 +176,11 @@ export class DeathHomebrew {
         // escalating counter where it was.
         await ScarThreshold.record(actor, true);
 
+        const journeyEnds = actor.system.resources.hope.max <= 0;
+
         return DeathChat.avoid({
-            title: rollData.title,
-            text: rollData.text,
+            title: journeyEnds ? game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyTitle") : rollData.title,
+            text: journeyEnds ? game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyText") : rollData.text,
             icon: rollData.icon,
             rawRoll: rollData.rawRoll,
             total: rollData.rollTotal,

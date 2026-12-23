@@ -120,12 +120,11 @@ export class DeathLogic {
             await this._applyCoreScar(actor);
             await ScarThreshold.record(actor, true);
 
-            // Re-read scars after the effect applies, to check the threshold.
-            const scars = foundry.utils.getProperty(actor, "system.scars") || 0;
-            if (scars >= 6) {
-                title = game.i18n.localize("DEATH_OPTIONS.Chat.Risk.FearTitle");
-                text = game.i18n.localize("DEATH_OPTIONS.Chat.Risk.FearDesc");
-                scarCount = scars;
+            // The maximum is the world's Hope slots minus the scars, companion slots included.
+            if (actor.system.resources.hope.max <= 0) {
+                title = game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyTitle");
+                text = game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyText");
+                scarCount = actor.system.scars;
             }
         }
 

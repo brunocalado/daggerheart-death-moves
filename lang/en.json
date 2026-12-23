@@ -97,6 +97,8 @@
         "ResultSafe": "Avoid Death Result: SAFE",
         "MsgScar": "You got a Scar!",
         "MsgSafe": "You can rest for now.",
+        "JourneyTitle": "YOUR JOURNEY ENDS",
+        "JourneyText": "That scar crossed out your last Hope slot.",
         "NoActor": "Rolled: <strong>{roll}</strong> (No actor assigned)",
         "RollLabel": "Roll (d12)",
         "Threshold": "Level threshold: {level}",

@@ -28,6 +28,7 @@ Daggerheart: Death Moves does that whole sequence. When the last Hit Point is ma
 - Every result is posted to chat as a card with the roll, the bonuses that applied and the outcome.
 - With the Core automation, a failed Avoid Death roll adds a scar to the sheet, a Hope result on Risk It All lets the player split the Hope die between Hit Points and Stress, and a critical success clears all Hit Points and Stress.
 - With the Homebrew automation, a scar opens a list of six scar types (Evasion, Hit Point, Hope, Negative Experience, Stress and Thresholds). The one the player picks is added to the sheet with its Active Effect already applied.
+- With either automation, a scar that crosses out the last Hope slot ends the character's journey, and the chat card says so.
 - With the escalating scar threshold, also a homebrew option, the Avoid Death roll is measured against a counter instead of the character's level. It is explained under [Escalating scar threshold](#escalating-scar-threshold).
 - With Max HP Trigger set, marking the last Hit Point starts the death move on its own, or opens a confirmation dialog for the GM first.
 - The GM can send the Avoid Death roll on its own as a Scar Check, without the character being on their last Hit Point.
