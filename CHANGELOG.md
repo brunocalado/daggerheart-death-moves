@@ -1,5 +1,8 @@
 # Unreleased
 
+- [Fixed] With Max HP Trigger on, the death move goes to the player the character is assigned to. It could go to another player who also owned the character, and was then resolved on that player's own character.
+- [Fixed] With two GMs connected, Max HP Trigger starts the death move once instead of twice.
+- [Changed] With Max HP Trigger set to Trigger Automatically, a character assigned to no player opens the GM dialog.
 - [Fixed] Closing the GM's Trigger Death Moves dialog without sending the screen no longer holds up every later death move until the page is reloaded.
 
 # 2.7.1

@@ -49,7 +49,7 @@ There are four ways in, and all of them lead to the same screen:
 - On the character sheet, press the purple skull over the portrait, or the **Take Death Move** banner on a Nice Sheets sheet. It appears once every Hit Point is marked. A player pressing it asks the GM's client to run the scene, since that is where the queue and the chat cards live, so a GM has to be connected. A death move acts on the character assigned to the player, so the sheet has to be that character.
 - In the Daggerheart Menu in the sidebar, click **Trigger Death Move** (skull icon) and select the player from the list.
 - In a script macro, run `DeathMoves.trigger()`. You can use `DeathMoves.trigger("User Name")` to send it straight to one player.
-- With **Max HP Trigger** configured, reaching maximum Hit Points starts the move on its own, or opens a confirmation dialog for the GM first.
+- With **Max HP Trigger** configured, reaching maximum Hit Points starts the move on its own, or opens a confirmation dialog for the GM first. If the character is not assigned to any player, the GM is asked who should receive it.
 
 <p align="center">
   <img width="200" src="docs/sheet-skull.webp" alt="The purple skull over the character portrait">

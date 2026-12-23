@@ -74,7 +74,10 @@ class DeathMovesController {
 
         // Monitor Actor Updates for Death Condition
         Hooks.on('updateActor', (actor, changes, options, userId) => {
-            if (!game.user.isGM) return;
+            // Every GM client sees the update; only the designated one may start the flow,
+            // or a table with two GMs would run the same death move twice.
+            if (!game.user.isActiveGM) return;
+            if (actor.type !== 'character') return;
 
             // Check Automation Setting
             const triggerMode = DeathSettings.get('hpAutomationTrigger');
@@ -93,22 +96,15 @@ class DeathMovesController {
 
             // If HP reached Max, trigger Death Moves
             if (hp >= max) {
-                // Find the appropriate user to target
-                const activeOwner = game.users.find(u => !u.isGM && u.active && actor.testUserPermission(u, "OWNER"));
-                const targetUser = activeOwner || game.users.find(u => !u.isGM && actor.testUserPermission(u, "OWNER"));
-                const targetName = targetUser ? targetUser.name : null;
+                // The flow acts on the target's assigned character, so another owner of this
+                // actor would resolve the death move on their own sheet.
+                const target = DeathSkull.resolveTargetUser(actor);
 
-                if (triggerMode === 'dialog') {
-                    DeathMovesController.gmTriggerFlow(targetName, {
-                        showDialog: true,
-                        reason: game.i18n.localize("DEATH_OPTIONS.Dialog.Trigger.LastHp"),
-                        characterName: actor.name
-                    });
-                } else if (triggerMode === 'auto') {
-                    if (targetName) {
-                        DeathMovesController.gmTriggerFlow(targetName);
-                    }
-                }
+                DeathMovesController.gmTriggerFlow(target?.name ?? null, {
+                    showDialog: triggerMode === 'dialog',
+                    reason: game.i18n.localize("DEATH_OPTIONS.Dialog.Trigger.LastHp"),
+                    characterName: actor.name
+                });
             }
         });
     }
