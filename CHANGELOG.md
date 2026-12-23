@@ -1,6 +1,8 @@
 # Unreleased
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
+- [Added] With the Core and Homebrew automations, a death move leaves the character in the condition it decides, as the system does: unconscious after Avoid Death, dead after a Fear result on Risk It All, after Blaze of Glory, or when a scar crosses out the last Hope slot. The skull leaves the sheet once the move is resolved.
+- [Added] Blaze of Glory adds the system's effect that makes the final action a guaranteed critical success.
 - [Changed] The module no longer switches off Daggerheart's own death move automation, since its screen already takes the place of the system's. Worlds where an earlier version switched it off keep it off. If you stop using this module, turn it back on in the Death Moves tab of the system's Automation settings.
 - [Fixed] A character's journey ends when a scar crosses out their last Hope slot, whatever the world's maximum Hope is, and also with the Homebrew automation. It was fixed at six scars and only with Core. The chat card has its own text for it.
 - [Fixed] Changing Automation Mode no longer logs a permission error on players' clients.

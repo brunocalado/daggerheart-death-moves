@@ -19,6 +19,18 @@ import { DEATH_DICE_APPEARANCE, DEATH_MOVES, SCAR_CHECK, SOCKET_NAME, SOCKET_TYP
 export class DeathLogic {
 
     /**
+     * Leaves the character in the condition the death move decided, the way the system's
+     * own dialog does. Without it the system still considers the death move owed and keeps
+     * the skull on the sheet.
+     * @param {Actor|null} actor - The acting character.
+     * @param {"unconscious"|"dead"} condition - A key of the system's defeated conditions.
+     */
+    static async _applyOutcome(actor, condition) {
+        if (!actor || DeathSettings.get('automationMode') === 'none') return;
+        await actor.setDeathMoveDefeated(CONFIG.DH.GENERAL.defeatedConditionChoices[condition].id);
+    }
+
+    /**
      * Lights the screen edge on every client at once.
      * @param {"hope"|"fear"} type - Which die is about to be rolled.
      */
@@ -102,6 +114,7 @@ export class DeathLogic {
         let title = game.i18n.localize(`${chatKey}.Result${isScar ? 'Scar' : 'Safe'}`);
         let text = game.i18n.localize(`${chatKey}.Msg${isScar ? 'Scar' : 'Safe'}`);
         let scarCount = null;
+        let journeyEnds = false;
 
         // --- AUTOMATION ---
         const automation = DeathSettings.get('automationMode');
@@ -113,22 +126,27 @@ export class DeathLogic {
         if (automation === 'homebrew' && isScar) {
             // The homebrew flow asks which scar was taken and posts its own card.
             const { DeathHomebrew } = await import('./homebrew.js');
-            return DeathHomebrew.handleAvoidDeathScar(actor, { title, text, icon: move.icon, rawRoll, rollTotal, threshold, escalating, bonuses });
-        }
+            journeyEnds = await DeathHomebrew.handleAvoidDeathScar(actor, { title, text, icon: move.icon, rawRoll, rollTotal, threshold, escalating, bonuses });
+        } else {
+            if (automation === 'core' && isScar) {
+                await this._applyCoreScar(actor);
+                await ScarThreshold.record(actor, true);
 
-        if (automation === 'core' && isScar) {
-            await this._applyCoreScar(actor);
-            await ScarThreshold.record(actor, true);
-
-            // The maximum is the world's Hope slots minus the scars, companion slots included.
-            if (actor.system.resources.hope.max <= 0) {
-                title = game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyTitle");
-                text = game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyText");
-                scarCount = actor.system.scars;
+                // The maximum is the world's Hope slots minus the scars, companion slots included.
+                journeyEnds = actor.system.resources.hope.max <= 0;
+                if (journeyEnds) {
+                    title = game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyTitle");
+                    text = game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyText");
+                    scarCount = actor.system.scars;
+                }
             }
+
+            await DeathChat.avoid({ title, text, icon: move.icon, rawRoll, total: rollTotal, threshold, escalating, bonuses, scarCount });
         }
 
-        return DeathChat.avoid({ title, text, icon: move.icon, rawRoll, total: rollTotal, threshold, escalating, bonuses, scarCount });
+        // A scar check happens outside a death move, so surviving it knocks nobody out.
+        if (journeyEnds) await this._applyOutcome(actor, 'dead');
+        else if (mode !== 'scar') await this._applyOutcome(actor, 'unconscious');
     }
 
     /**
@@ -329,6 +347,8 @@ export class DeathLogic {
                         "system.resources.stress.value": 0
                     });
                     recovered = { label, value: game.i18n.localize("DEATH_OPTIONS.Chat.Risk.AllRecovered") };
+                } else if (outcome === 'Fear') {
+                    await this._applyOutcome(actor, 'dead');
                 }
             } catch (err) {
                 console.error("Death Moves | Automation Error:", err);
@@ -424,7 +444,7 @@ export class DeathLogic {
 
         // The slumber lasts until an ally spends Tend to Wounds, which is a downtime
         // move the system already handles — this only puts the character under.
-        await actor.setDeathMoveDefeated(CONFIG.DH.GENERAL.defeatedConditionChoices.unconscious.id);
+        await this._applyOutcome(actor, 'unconscious');
     }
 
     /**
@@ -440,10 +460,27 @@ export class DeathLogic {
 
     /**
      * Logic for "Blaze of Glory".
-     * Posts a dramatic farewell message to chat.
+     * Gives the character the guaranteed critical of their final action, marks them dead
+     * and posts a dramatic farewell message to chat.
      * Triggered after player selects "Blaze of Glory" from the overlay.
      */
-    static handleBlazeOfGlory() {
+    static async handleBlazeOfGlory() {
+        const actor = game.user.character;
+
+        if (actor && DeathSettings.get('automationMode') !== 'none') {
+            // The same effect the system's own dialog creates.
+            const { name, description, img } = CONFIG.DH.GENERAL.deathMoves.blazeOfGlory;
+            await actor.createEmbeddedDocuments("ActiveEffect", [{
+                name: game.i18n.localize(name),
+                description: game.i18n.localize(description),
+                img,
+                system: {
+                    changes: [{ key: "system.rules.roll.guaranteedCritical", type: "add", value: "true" }]
+                }
+            }]);
+            await this._applyOutcome(actor, 'dead');
+        }
+
         return DeathChat.simple({
             title: game.i18n.localize("DEATH_OPTIONS.Chat.Blaze.Title"),
             text: DeathSettings.get('blazeChatMessage'),

@@ -29,6 +29,7 @@ Daggerheart: Death Moves does that whole sequence. When the last Hit Point is ma
 - With the Core automation, a failed Avoid Death roll adds a scar to the sheet, a Hope result on Risk It All lets the player split the Hope die between Hit Points and Stress, and a critical success clears all Hit Points and Stress.
 - With the Homebrew automation, a scar opens a list of six scar types (Evasion, Hit Point, Hope, Negative Experience, Stress and Thresholds). The one the player picks is added to the sheet with its Active Effect already applied.
 - With either automation, a scar that crosses out the last Hope slot ends the character's journey, and the chat card says so.
+- With either automation, the character is left in the condition the move decides: unconscious after Avoid Death, dead after a Fear result on Risk It All, a Blaze of Glory or the end of their journey. Blaze of Glory also adds the effect that makes the final action a critical success.
 - With the escalating scar threshold, also a homebrew option, the Avoid Death roll is measured against a counter instead of the character's level. It is explained under [Escalating scar threshold](#escalating-scar-threshold).
 - With Max HP Trigger set, marking the last Hit Point starts the death move on its own, or opens a confirmation dialog for the GM first.
 - The GM can send the Avoid Death roll on its own as a Scar Check, without the character being on their last Hit Point.
@@ -68,7 +69,7 @@ The target player receives the screen with the three moves:
 
 - Avoid Death rolls 1d12 against the character's level, or against the scar threshold when the escalating rule is on. A Phoenix Feather adds 1.
 - Risk It All starts the sequential Fear and Hope roll with the border effects. With a Hallowed Heroplate equipped, a Hope slider sits inside the option.
-- Blaze of Glory posts a farewell message to chat.
+- Blaze of Glory posts a farewell message to chat. Unless **Automation Mode** is **None**, the character's next action is a guaranteed critical success.
 
 Any carried item that can replace the death move gets its own button below the three options, and one click uses it. Nothing is ever spent unless the player clicks it, so ignoring the buttons simply leads to the normal choice above.
 
@@ -110,7 +111,7 @@ Customize the module in **Configure Settings > Daggerheart: Death Moves**:
 
 | Setting | What it does |
 | :--- | :--- |
-| **Automation Mode** | **None** leaves the sheet alone. **Core** applies scars and Hit Points and Stress. **Homebrew** does the same, but asks the player which scar they take. |
+| **Automation Mode** | **None** leaves the sheet alone. **Core** applies scars, Hit Points and Stress, and the unconscious or dead condition. **Homebrew** does the same, but asks the player which scar they take. |
 | **Scar Threshold** | What the Avoid Death roll and the Scar Check are measured against: **Character level (core rules)** or **Escalating counter (homebrew)**. |
 | **Max HP Trigger** | What happens when Hit Points reach maximum: **None (Manual)**, **Open GM Dialog** or **Trigger Automatically (Direct to Player)**. |
 | **Supported Items** | Opens a window with one slot per automated item. Drag an item from a compendium or a character sheet onto a slot to change what the automation looks for. Matching is by source, not by name, so a renamed or translated copy still works. An item only carries a source if it reached the sheet from a compendium, directly or by way of the world Items directory. Homebrew created from scratch in the world Items directory carries none, so put it in a world compendium first and drag it from there. |

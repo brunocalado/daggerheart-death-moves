@@ -99,12 +99,13 @@ export class DeathHomebrew {
      * Asks which scar was taken, then applies it and reports the roll.
      * @param {Actor} actor - The character that survived.
      * @param {Object} rollData - The Avoid Death roll: title, text, icon, rawRoll, rollTotal, threshold, escalating, bonuses.
+     * @returns {Promise<boolean>} True when the scar ended the character's journey.
      */
     static async handleAvoidDeathScar(actor, rollData) {
         const index = await this._promptForScar();
-        if (index === null) return;
+        if (index === null) return false;
 
-        await this.applyScar(actor, this.scars[index], rollData);
+        return this.applyScar(actor, this.scars[index], rollData);
     }
 
     /**
@@ -159,6 +160,7 @@ export class DeathHomebrew {
      * @param {Actor} actor - The character that survived.
      * @param {{name: string, description: string}} scar - The scar that was picked.
      * @param {Object} rollData - The Avoid Death roll: title, text, icon, rawRoll, rollTotal, threshold, escalating, bonuses.
+     * @returns {Promise<boolean>} True when the scar crossed out the last Hope slot.
      */
     static async applyScar(actor, scar, rollData) {
         if (scar.name === NEGATIVE_EXPERIENCE_SCAR) await this._addNegativeExperience(actor);
@@ -178,7 +180,7 @@ export class DeathHomebrew {
 
         const journeyEnds = actor.system.resources.hope.max <= 0;
 
-        return DeathChat.avoid({
+        await DeathChat.avoid({
             title: journeyEnds ? game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyTitle") : rollData.title,
             text: journeyEnds ? game.i18n.localize("DEATH_OPTIONS.Chat.Avoid.JourneyText") : rollData.text,
             icon: rollData.icon,
@@ -189,6 +191,8 @@ export class DeathHomebrew {
             bonuses: rollData.bonuses ?? [],
             scarName: scar.name
         });
+
+        return journeyEnds;
     }
 
     /**
