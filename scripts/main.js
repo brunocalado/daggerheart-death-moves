@@ -249,12 +249,13 @@ class DeathMovesController {
             if (u) preSelectedUserId = u.id;
         }
 
-        return new Promise((resolve) => {
-            DeathUI.createGMDialog(users, (targetUserId) => {
-                executeTrigger(targetUserId);
-                DeathMovesController._waitForFlowComplete().then(resolve);
-            }, preSelectedUserId, options.reason, options.characterName, options.mode);
-        });
+        const targetUserId = await DeathUI.createGMDialog(users, preSelectedUserId, options.reason, options.characterName, options.mode);
+
+        // A dismissed dialog ends this flow, so the next one in the queue can start.
+        if (!targetUserId) return;
+
+        executeTrigger(targetUserId);
+        return DeathMovesController._waitForFlowComplete();
     }
 
     /**

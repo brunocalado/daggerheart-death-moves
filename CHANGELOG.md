@@ -1,3 +1,7 @@
+# Unreleased
+
+- [Fixed] Closing the GM's Trigger Death Moves dialog without sending the screen no longer holds up every later death move until the page is reloaded.
+
 # 2.7.1
 
 - [Fixed] Scars are written in Foundry v14's Active Effect format, so applying one no longer logs deprecation warnings and keeps working once Foundry drops the old format.

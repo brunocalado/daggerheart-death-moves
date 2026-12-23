@@ -392,13 +392,13 @@ export class DeathUI {
     /**
      * Asks the GM which player receives the death move screen.
      * @param {User[]} users - Active non-GM users.
-     * @param {Function} onTrigger - Called with the chosen user id.
      * @param {string|null} selectedUserId - Pre-selected user id.
      * @param {string|null} reason - Why the dialog opened, for automatic triggers.
      * @param {string|null} characterName - Character name for display.
      * @param {"death"|"scar"} [mode] - Which screen is being sent.
+     * @returns {Promise<string|null>} The chosen user id, or null when dismissed.
      */
-    static async createGMDialog(users, onTrigger, selectedUserId = null, reason = null, characterName = null, mode = 'death') {
+    static async createGMDialog(users, selectedUserId = null, reason = null, characterName = null, mode = 'death') {
         const { DialogV2 } = foundry.applications.api;
         const selectId = `${MODULE_ID}-user-select`;
         const dialogKey = `DEATH_OPTIONS.Dialog.${mode === 'scar' ? 'ScarTrigger' : 'Trigger'}`;
@@ -418,7 +418,7 @@ export class DeathUI {
             }))
         });
 
-        const result = await DialogV2.wait({
+        return DialogV2.wait({
             window: { title: `${dialogKey}.Title`, icon },
             classes: DIALOG_CLASSES,
             content,
@@ -431,8 +431,6 @@ export class DeathUI {
             }],
             close: () => null
         });
-
-        if (result) onTrigger(result);
     }
 
     /**
