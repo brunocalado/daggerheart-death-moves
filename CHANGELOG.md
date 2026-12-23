@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Breaking][Changed] Requires Daggerheart 2.14.1.
+- [Fixed] An item dragged from a world compendium onto a Supported Items slot is recognized on character sheets even when that compendium entry was copied from another one.
 - [Fixed] With Max HP Trigger on, the death move goes to the player the character is assigned to. It could go to another player who also owned the character, and was then resolved on that player's own character.
 - [Fixed] With two GMs connected, Max HP Trigger starts the death move once instead of twice.
 - [Changed] With Max HP Trigger set to Trigger Automatically, a character assigned to no player opens the GM dialog.

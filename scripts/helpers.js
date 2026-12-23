@@ -43,7 +43,6 @@ export function itemSourceUuids(item) {
     return [
         item._stats?.compendiumSource,
         item._stats?.duplicateSource,
-        item.flags?.core?.sourceId,
         item.uuid
     ].filter(uuid => typeof uuid === 'string' && uuid.length > 0);
 }
@@ -98,10 +97,8 @@ export function heroplateBlessedAction(armor) {
 
     if (!action) return null;
 
-    // uses.value counts upwards towards uses.max, matching the system's own check.
-    const max = Number(action.uses?.max) || 0;
-    const used = Number(action.uses?.value) || 0;
-    if (max && used + 1 > max) return null;
+    // The max is tested first because remainingUses is also 0 for an action without a limit.
+    if (action.uses?.max && action.remainingUses <= 0) return null;
 
     return action;
 }

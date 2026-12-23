@@ -114,9 +114,7 @@ export class SupportedItemsConfig extends HandlebarsApplicationMixin(Application
 
         // Dropping a copy off a character sheet should configure the item it came
         // from, not that one sheet's copy.
-        const uuid = item._stats?.compendiumSource ?? item.flags?.core?.sourceId ?? data.uuid;
-
-        await this._saveSource(key, uuid);
+        await this._saveSource(key, item.sourceUuid);
         ui.notifications.info(game.i18n.format("DEATH_OPTIONS.Settings.ItemSources.Assigned", { item: item.name }));
     }
 

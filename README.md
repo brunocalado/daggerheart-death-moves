@@ -126,7 +126,7 @@ https://github.com/brunocalado/daggerheart-death-moves/releases/latest/download/
 
 The [latest release](https://github.com/brunocalado/daggerheart-death-moves/releases/latest) has the notes for each version and the zip.
 
-It needs Foundry VTT v14, the Daggerheart system 2.10.11 or later, and the Dice So Nice module.
+It needs Foundry VTT v14, the Daggerheart system 2.14.1 or later, and the Dice So Nice module.
 
 ## ⚖️ Credits and License
 

@@ -425,10 +425,7 @@ export class DeathLogic {
 
         // The slumber lasts until an ally spends Tend to Wounds, which is a downtime
         // move the system already handles — this only puts the character under.
-        const unconscious = CONFIG.DH?.GENERAL?.defeatedConditionChoices?.unconscious?.id;
-        if (unconscious && typeof actor.setDeathMoveDefeated === 'function') {
-            await actor.setDeathMoveDefeated(unconscious);
-        }
+        await actor.setDeathMoveDefeated(CONFIG.DH.GENERAL.defeatedConditionChoices.unconscious.id);
     }
 
     /**
