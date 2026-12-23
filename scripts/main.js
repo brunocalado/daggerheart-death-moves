@@ -69,9 +69,6 @@ class DeathMovesController {
             }
         };
 
-        // Check system automation settings on load
-        DeathMovesController._checkSystemAutomation();
-
         // Monitor Actor Updates for Death Condition
         Hooks.on('updateActor', (actor, changes, options, userId) => {
             // Every GM client sees the update; only the designated one may start the flow,
@@ -327,19 +324,6 @@ class DeathMovesController {
 
         // 3. Wait 4 seconds (3s reading + 1s fade buffer)
         await new Promise(resolve => setTimeout(resolve, 4000));
-    }
-
-    /**
-     * Checks if "Core" automation is active and disables Daggerheart system defaults if necessary.
-     * Runs on initialization to handle default settings or reload.
-     */
-    static async _checkSystemAutomation() {
-        if (!game.user.isGM) return;
-
-        const automationMode = DeathSettings.get('automationMode');
-        if (automationMode === 'core') {
-            await DeathSettings.disableSystemAutomation();
-        }
     }
 }
 

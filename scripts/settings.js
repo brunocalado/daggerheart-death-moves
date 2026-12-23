@@ -30,12 +30,7 @@ export class DeathSettings {
                 "core": "Core",
                 "homebrew": "Homebrew"
             },
-            default: "core",
-            onChange: async (value) => {
-                if (value === 'core' || value === 'homebrew') {
-                    await DeathSettings.disableSystemAutomation();
-                }
-            }
+            default: "core"
         });
 
         game.settings.register(MODULE_ID, 'scarThreshold', {
@@ -101,33 +96,6 @@ export class DeathSettings {
             type: Boolean,
             default: true
         });
-    }
-
-    /**
-     * Disables the default Daggerheart system automation for death moves
-     * to avoid conflicts with this module when in "Core" mode.
-     */
-    static async disableSystemAutomation() {
-        if (CONFIG.DH?.SETTINGS?.gameSettings?.Automation) {
-            const key = CONFIG.DH.SETTINGS.gameSettings.Automation;
-            const setting = game.settings.get(CONFIG.DH.id, key);
-            const currentSettings = typeof setting.toObject === 'function' ? setting.toObject() : setting;
-
-            const da = currentSettings.deathMoveAutomation || {};
-
-            if (da.avoidDeath !== false || da.blazeOfGlory !== false || da.riskItAll !== false) {
-                await game.settings.set(CONFIG.DH.id, key, {
-                    ...currentSettings,
-                    deathMoveAutomation: {
-                        ...da,
-                        avoidDeath: false,
-                        blazeOfGlory: false,
-                        riskItAll: false
-                    }
-                });
-                ui.notifications.info(game.i18n.localize("DEATH_OPTIONS.Notifications.SystemAutomationOff"));
-            }
-        }
     }
 
     /**
