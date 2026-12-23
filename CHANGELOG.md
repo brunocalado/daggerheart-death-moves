@@ -1,4 +1,4 @@
-# Unreleased
+# 2.8.0
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
 - [Added] With the Core and Homebrew automations, a death move leaves the character in the condition it decides, as the system does: unconscious after Avoid Death, dead after a Fear result on Risk It All, after Blaze of Glory, or when a scar crosses out the last Hope slot. The skull leaves the sheet once the move is resolved.
