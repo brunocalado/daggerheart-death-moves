@@ -6,7 +6,6 @@
 - [Changed] The module no longer switches off Daggerheart's own death move automation, since its screen already takes the place of the system's. Worlds where an earlier version switched it off keep it off. If you stop using this module, turn it back on in the Death Moves tab of the system's Automation settings.
 - [Fixed] A character's journey ends when a scar crosses out their last Hope slot, whatever the world's maximum Hope is, and also with the Homebrew automation. It was fixed at six scars and only with Core. The chat card has its own text for it.
 - [Fixed] Changing Automation Mode no longer logs a permission error on players' clients.
-- [Fixed] An item dragged from a world compendium onto a Supported Items slot is recognized on character sheets even when that compendium entry was copied from another one.
 - [Fixed] With Max HP Trigger on, the death move goes to the player the character is assigned to. It could go to another player who also owned the character, and was then resolved on that player's own character.
 - [Fixed] With two GMs connected, Max HP Trigger starts the death move once instead of twice.
 - [Changed] With Max HP Trigger set to Trigger Automatically, a character assigned to no player opens the GM dialog.
